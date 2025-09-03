@@ -10,7 +10,10 @@ import applicationRoute from "./routes/application.route.js";
 
 dotenv.config({});
 
+const PORT=process.env.PORT || 3000;
 const app = express();
+const _dirname = path.resolve();
+
 
 //TO CHECK IF RUNNING OR NOT
 // app.get("/home", (req,res)=>{
@@ -30,7 +33,7 @@ app.use(cors({
   origin: "http://localhost:5173", // your frontend URL
   credentials: true, // allow cookies
 }));
-const PORT=process.env.PORT || 3000;
+
 
 
 // API's
@@ -42,6 +45,10 @@ app.use( "/api/v1/application", applicationRoute);
 // "http://localhost:8000/api/v1/user/register"
 // "http://localhost:8000/api/v1/user/login"
 // "http://localhost:8000/api/v1/user/profile/update"
+app.use(express.static(path.join(_dirname, "/Project_InternHunt/dist")))
+app.get('*',(_, res) =>{
+  res.sendFile(path.resolve(_dirname,"Project_InternHunt", "dist", "index.html" ));
+} ); 
 
 
 
